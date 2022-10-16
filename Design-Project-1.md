@@ -14,6 +14,7 @@ The ultimate goal of this project contains two core elements related to IoT devi
 ## References
 
 ## Project Board
+https://jackleonard802.atlassian.net/jira/software/projects/CDP1/boards/1
 
 ## Tasks
 
