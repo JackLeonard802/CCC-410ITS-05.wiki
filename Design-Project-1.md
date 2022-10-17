@@ -10,6 +10,14 @@ The ultimate goal of this project contains two core elements related to IoT devi
 * Attempt firmware extraction with Binwalk on Amazon Echo
 
 ## References
+https://phoenixnap.com/kb/setup-install-squid-proxy-server-ubuntu
+* Useful website with basic guide for squid installation
+
+https://users.rowan.edu/~hnatyshin/Publications/SIGCSE08-hnatyshin.pdf
+* Report written on the use of Wireshark with project examples
+
+https://users.rowan.edu/~hnatyshin/Publications/SIGCSE08-hnatyshin.pdf
+* Article on firmware extraction with binwalk
 
 ## Project Board
 https://github.com/users/JackLeonard802/projects/1/views/1
