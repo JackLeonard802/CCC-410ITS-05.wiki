@@ -37,7 +37,12 @@ Config file edits:
 * `http_access allow all`
 
 ### Create 30-Minute Wireshark capture of Amazon Echo Traffic
+This step did not go entirely to plan, however the outcome was not totally negative. I was unable to locate a power cord for my Amazon Echo devices, so I decided to make a capture of an Xfinity Flex Box, Which is a media/TV streaming device. I was able to send the traffic of this device through my computer by creating a mobile hotspot and then changing the network settings on the Flex Box to connect to my network. From there, I started a Wireshark capture and filtered the results by MAC address to view all of the packets being sent by this device. The first capture I did was only 15 minutes long, yet I was able to capture 3347 packets. Unfortunately I was unable to take a longer capture, and this is due to the fact that I was unable to view any traffic taken on subsequent captures.
+
+Wireshark filter example:
+* `eth.addr == ff:ff:ff:ff:ff:ff`
 
 ### Attempt firmware extraction with Binwalk on Amazon Echo
+Unfortunately I was unable to find it any source of firmware images for the Xfinity device, so I was unable to attempt it binwalk extraction. If I am to undertake this project as a capstone, I will likely have to reevaluate my chosen devices to reflect the resources I am able to gather online.
 
 ## Outcome
