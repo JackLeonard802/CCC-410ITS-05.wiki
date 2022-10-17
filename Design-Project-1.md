@@ -16,7 +16,7 @@ https://phoenixnap.com/kb/setup-install-squid-proxy-server-ubuntu
 https://users.rowan.edu/~hnatyshin/Publications/SIGCSE08-hnatyshin.pdf
 * Report written on the use of Wireshark with project examples
 
-https://users.rowan.edu/~hnatyshin/Publications/SIGCSE08-hnatyshin.pdf
+https://blog.pentesteracademy.com/analyzing-firmware-image-using-binwalk-a6e8277310dc
 * Article on firmware extraction with binwalk
 
 ## Project Board
