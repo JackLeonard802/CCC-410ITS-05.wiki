@@ -128,7 +128,9 @@ This section is the real meat of the project. Given that I was conducting data a
 
 Here you can see a basic breakdown of the network traffic from the Wireshark capture I used in Design Project 1. For this demonstration, I opted to sort packets by protocol, and display their counts in the form of a pie chart. As you can see in the image TCP is the most prevalent protocol out of the 3300 or so packets captured by Wireshark. This is followed up very closely by TLS packets which demonstrates that a great deal of the Internet traffic transmitted by the device was encrypted. There are also other specific protocols visible in the graph including ICMP, SSDP, and DNS.
 
+![](https://github.com/JackLeonard802/CCC-410ITS-05/blob/main/Screenshot%202022-11-14%20at%2010.49.47%20PM.png)
 
+Using Wireshark for packet analysis I dug into the ICMP packets and found that this was simply the device pinning the gateway. Upon analysis of one of the TCP packets transmitted to an IP address over port 8080 using shodan.io I was able to see that the device was communicating with what is likely a Comcast data center in Chicago. I attempted to translate the hex bytes and the TCP payload to no avail, so I am unsure as to the purpose of this communication exactly.
 
 
 ## Outcome
