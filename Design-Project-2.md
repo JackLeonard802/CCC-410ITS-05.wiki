@@ -124,6 +124,7 @@ Conceptually, I expected this portion of the project to take up the most amount 
 This section is the real meat of the project. Given that I was conducting data analysis on two very different sources, I had assumed that I would need to use two entirely different data analysis techniques in order to accurately portray my findings. However, I found that some techniques can be transposed into other applications in order to provide a cohesive view of the process as a whole. The tools I used for this section of the project we're mainly Wireshark, and Excel. Give them my resources at certain points in the project, at times I did use the MacOS spreadsheet processing program which is called Numbers. between these two spreadsheet programs, I found that while numbers is often easier to use, Microsoft Excel provides a plethora of features that are not present or difficult to find in numbers. For example, while both programs can handle a CSV file, Excel was able to interpret a space delimited text file and create a chart automatically. This proved very useful during the data extraction portion of my project, where I largely resorted to copying the outputs of commands from my VM directly into files on my host system. I found that the data I analyzed was largely quantitative, but pointed to qualitative artifacts of these systems providing the data.
 
 ### Network Traffic Analysis
+![](https://github.com/JackLeonard802/CCC-410ITS-05/blob/main/docs/Screenshot%202022-11-14%20at%2010.40.34%20PM.png)
 
 
 ## Outcome
