@@ -1,1 +1,130 @@
-# Description
+# Deliverable Statement
+The ultimate goal of this topic contains two core elements related to IoT devices in my home: data extraction and data analysis. The goal of this design project is to focus on the elements of the project that I did not cover/complete in my first design project. Specifically, I will be focusing on firmware extraction and in-depth data analysis. This project will rely heavily on research to make informed decisions about my methods, as well as the use of tools such as WireShark and spreadsheets to efficiently organize and analyze large quantities of data.
+
+# Objectives
+* Meet with Instructor
+* Research
+* Firmware Extraction
+* Data Analysis
+* Demonstration
+
+
+# References
+https://phoenixnap.com/kb/setup-install-squid-proxy-server-ubuntu
+* Useful website with basic guide for squid installation
+
+https://users.rowan.edu/~hnatyshin/Publications/SIGCSE08-hnatyshin.pdf
+* Report written on the use of Wireshark with project examples
+
+https://blog.pentesteracademy.com/analyzing-firmware-image-using-binwalk-a6e8277310dc
+* Article on firmware extraction with binwalk
+
+https://blog.nvisium.com/intro-to-hardware-hacking-dumping-your-first-firmware
+* Discusses use of firmware extraction tools, also covers extraction from hardware
+
+https://embeddedbits.org/2020-02-20-extracting-firmware-from-devices-using-jtag/
+* General firmware hardware extraction guide/JTAG usage guide
+
+https://nse.digital/pages/guides/firmware/firmware_hacking.html
+* Contains list of different firmware tools. Source contains links to documentation for each tool.
+
+https://github.com/ReFirmLabs/binwalk
+* GitHub documentation for Binwalk
+
+https://github.com/attify/firmware-analysis-toolkit
+* Firmware analysis toolkit documentation
+
+https://gitlab.com/bytesweep/bytesweep
+* Bytesweep GitLab documentation
+
+https://github.com/craigz28/firmwalker
+* Firmwalker Github documentation
+
+https://github.com/armijnhemel/binaryanalysis-ng
+* binaryanalysis-ng GitHub documentation
+
+https://github.com/firmadyne/firmadyne
+* Firmadyne GitHub documentation
+
+https://www.tarlogic.com/blog/owasp-fstm-obtaining-iot-device-firmware/
+* OWASP FSTM stage 2: Obtaining Firmware from IoT devices
+
+https://iot4beginners.com/top-10-open-source-iot-frameworks/
+https://iotdunia.com/what-is-iot-framework-list-top-10-open-source-iot-frameworks/
+* Lists of 10 IoT frameworks each
+
+https://wiki.wireshark.org/Tools
+* Wireshark
+
+https://guruchahal.medium.com/gurus-guide-to-excel-ing-as-a-network-engineer-ac38d3b9203c
+* Excel
+
+https://study.com/academy/lesson/network-traffic-analysis-flow-analysis-vs-packet-analysis.html
+* Flow analysis vs. packet analysis
+
+https://careerfoundry.com/en/blog/data-analytics/data-analysis-techniques/
+* 7 useful data analysis techniques that can be pivoted to apply to this context
+
+https://devdojo.com/kevgardner83/3-ways-of-effectively-organizing-data-for-better-analysis-and-presentation
+* 3 techniques for data organization
+
+https://www.sisense.com/glossary/data-organization/
+* A methodological approach for data organization
+
+https://www.questionpro.com/blog/data-organization/
+* Includes a breakdown of best practices for data organization
+
+# Project Board
+https://github.com/users/JackLeonard802/projects/2/views/1
+
+# Tasks
+
+## Meet with Instructor
+One of the biggest takeaways from my meeting with Joe was an analogy that he gave me for taking a more methodical approach to my project. This is what I will refer to as the "script analogy". The idea of this workflow is to identify an input for my project, the processes that I will use on that input to manipulate it towards my goals, and a standard output of my process. As with any script, there are multiple versions of this workflow to consider, with each of the three steps mentioned above being subject to change and be manipulated. The most important step of this framework is to compare the outputs of each process to identify variance, which will in turn give me a more precise perspective of the results.
+
+Another important topic we discussed was the usefulness of frameworks for my work. It is likely that there are frameworks present for IoT devices that can be used to verify the compliance of these systems in terms of security. Of course, the big question here is whether there are frameworks. On that note, there is also a question of if I can even use any existing frameworks to my advantage. I will need to examine the validity of any frameworks I come across, as well as their sources. The biggest advantage of using frameworks is that it will cut down on the amount of work I have to do. For example, if I am required to build my own framework it would take up much more of my project time that could otherwise be directed towards testing and other research.
+
+## Research
+### Sub-tasks
+* Firmware: Tools
+* Firmware: Sources
+* Firmware: Devices
+* Firmware: Techniques
+* Data Analysis: Tools
+* Data Analysis: Organizational Techniques
+* Data Analysis: Analysis techniques
+* IoT Frameworks
+
+To say my research was fruitful is an understatement. In this objective, I completed nearly every subtask I had set for myself and was left with almost twenty sources to reference over the course of my project’s completion. although I was able to find the most resources for firmware tools, I feel that my research surrounding data analysis techniques and organization was most useful in establishing a methodology for which to analyze and present my findings. Additionally, I was able to find a number of different IoT frameworks to reference during my analysis, which helped to lend me a more comprehensive understanding of how these devices operate. Of course, I would have been left helpless without references for IoT data extraction techniques, which gave me an understanding of the tools at my disposal which I could use, as well as how to use them effectively and efficiently. Please refer to my updated references list for the sources I have used over the course of my project.
+
+## Firmware Extraction
+### Sub-tasks
+* Select tools
+* Select device/firmware
+* Extract firmware
+* Perform light analysis
+
+Conceptually, I expected this portion of the project to take up the most amount of time. However, I was pleasantly surprised with how easy the process actually was when simply extracting the firmware and navigating the resulting file system. I opted to use binwalk as my extraction tool because it is one of the ones that comes built into Kali Linux, which is the system I used to conduct previous work on my capstone. Also, it is one that I had found used in a number of examples of extraction from my research. for this project I looked for a firmware image for the devices in my home, however after unsuccessful attempts to find firmware downloads on manufacturer websites or intercept updates sent from the Internet, I decided to look for firmware images for devices not in my possession. I was able to find a firmware image for an ASUS router, specifically the RT-AC5300, and I used this to conduct investigation using binwalk. For the sake of organization, you can find a breakdown of the filesystem in the Data Analysis section of this document.
+
+### Notable Commands Used
+
+* `unzip FW_RT_AC5300_300438648377.zip`
+* `binwalk -e FW_RT_AC5300_300438648377.trx` -e extracts filesystem to _FW_RT_AC5300_300438648377.trx.extracted
+* `ls -la` lists all files in directory as well as basic file information including type, permissions, and size
+* `find . -type f | sed -e 's/.*\.//' | sed -e 's/.*\///' | sort | uniq -c | sort -rn` recursively scans for all filetypes in given directory and sorts by extension count
+
+## Data Analysis
+### Sub-tasks
+* Select tools
+* Select techniques
+* Organize network traffic
+* Organize extracted firmware data
+* Interpret findings
+
+This section is the real meat of the project. Given that I was conducting data analysis on two very different sources, I had assumed that I would need to use two entirely different data analysis techniques in order to accurately portray my findings. However, I found that some techniques can be transposed into other applications in order to provide a cohesive view of the process as a whole. The tools I used for this section of the project we're mainly Wireshark, and Excel. Give them my resources at certain points in the project, at times I did use the MacOS spreadsheet processing program which is called Numbers. between these two spreadsheet programs, I found that while numbers is often easier to use, Microsoft Excel provides a plethora of features that are not present or difficult to find in numbers. For example, while both programs can handle a CSV file, Excel was able to interpret a space delimited text file and create a chart automatically. This proved very useful during the data extraction portion of my project, where I largely resorted to copying the outputs of commands from my VM directly into files on my host system. I found that the data I analyzed was largely quantitative, but pointed to qualitative artifacts of these systems providing the data.
+
+### Network Traffic Analysis
+
+
+## Outcome
+Though I did not achieve all of the goals I set out to in this project, I would say that overall it was successful. The Wireshark capture that I was able to create was very informative and painted the beginnings of a picture of the security level of these devices. I was able to gather that the majority of the transmission sent from the Xfinity device are sent over TLS version 1.2, and virtually nothing was left in plain text. There were a certain number of SSDP packets that were sent, and from these I was able to gather that the device uses Linux as an operating system. Unfortunately I was unable to determine the version or distribution of Linux that was being used, however this is likely for the better as it proves that this device has been hardened to improve security. One thing that was concerning about the capture was the number of packets that were sent. when I took the capture, I was not streaming anything on the device, and it was sitting at the home page that shows up when you turn it on. I'm curious as to the exact contents of the package that were being sent, however because TLSv1.2 uses AES 128 encryption I was unable to decrypt any of the packets. I wish that I had been able to find a firmware image for the Xfinity device, however it seems there is no way to download these firmware updates or images online, rather I would have to create an environment to intercept the updates.
